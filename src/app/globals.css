@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════════
+   NOTION LIGHT — ENTERPRISE LEGAL WORKSPACE DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Notion Light Palette */
+  --background: #FFFFFF;
+  --foreground: #37352F;
+  --card: #FFFFFF;
+  --card-foreground: #37352F;
+  --popover: #FFFFFF;
+  --popover-foreground: #37352F;
+  --primary: #37352F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F7F7F5;
+  --secondary-foreground: #37352F;
+  --muted: #F7F7F5;
+  --muted-foreground: #787774;
+  --accent: #EDECE9;
+  --accent-foreground: #37352F;
+  --destructive: #EB5757;
+  --border: #E9E9E7;
+  --input: #E9E9E7;
+  --ring: #37352F;
+
+  /* Charts - Muted Notion tones */
+  --chart-1: #D9730D;
+  --chart-2: #0F7B6C;
+  --chart-3: #6940A5;
+  --chart-4: #AD1A72;
+  --chart-5: #337EA9;
+
+  /* Sidebar */
+  --sidebar: #F7F7F5;
+  --sidebar-foreground: #37352F;
+  --sidebar-primary: #37352F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDECE9;
+  --sidebar-accent-foreground: #37352F;
+  --sidebar-border: #E9E9E7;
+  --sidebar-ring: #37352F;
+}
+
+/* We don't need dark mode for this legal workspace,
+   but preserve the custom properties for compatibility */
+.dark {
+  --background: #191919;
+  --foreground: #E6E6E5;
+  --card: #202020;
+  --card-foreground: #E6E6E5;
+  --popover: #202020;
+  --popover-foreground: #E6E6E5;
+  --primary: #E6E6E5;
+  --primary-foreground: #191919;
+  --secondary: #2F2F2F;
+  --secondary-foreground: #E6E6E5;
+  --muted: #2F2F2F;
+  --muted-foreground: #9B9A97;
+  --accent: #2F2F2F;
+  --accent-foreground: #E6E6E5;
+  --destructive: #EB5757;
+  --border: #373737;
+  --input: #373737;
+  --ring: #9B9A97;
+  --chart-1: #FFA344;
+  --chart-2: #4DAB9A;
+  --chart-3: #9A6DD7;
+  --chart-4: #D44D8F;
+  --chart-5: #529CCA;
+  --sidebar: #202020;
+  --sidebar-foreground: #E6E6E5;
+  --sidebar-primary: #529CCA;
+  --sidebar-primary-foreground: #E6E6E5;
+  --sidebar-accent: #2F2F2F;
+  --sidebar-accent-foreground: #E6E6E5;
+  --sidebar-border: #373737;
+  --sidebar-ring: #9B9A97;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji",
+      Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern";
+  }
+}
+
+/* ─── Notion-style Scrollbars ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4D2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B0B0AE;
+}
+
+/* ─── Smooth animations ─── */
+@keyframes notion-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes notion-slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.notion-fade-in {
+  animation: notion-fade-in 0.3s ease-out;
+}
+
+.notion-slide-in {
+  animation: notion-slide-in 0.2s ease-out;
+}
+
+/* ─── MD Editor Notion Overrides ─── */
+.wmde-markdown {
+  background: transparent !important;
+  color: #37352F !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.65 !important;
+}
+
+.wmde-markdown code {
+  background: #F7F7F5 !important;
+  border: 1px solid #E9E9E7 !important;
+  border-radius: 3px !important;
+  color: #EB5757 !important;
+  font-size: 0.85em !important;
+  padding: 0.15em 0.4em !important;
+}
+
+.wmde-markdown pre {
+  background: #F7F7F5 !important;
+  border: 1px solid #E9E9E7 !important;
+  border-radius: 6px !important;
+}
+
+.wmde-markdown pre code {
+  color: #37352F !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.wmde-markdown blockquote {
+  border-left: 3px solid #E9E9E7 !important;
+  color: #787774 !important;
+  padding-left: 1rem !important;
+}
+
+.wmde-markdown table {
+  border-collapse: collapse !important;
+}
+
+.wmde-markdown table th,
+.wmde-markdown table td {
+  border: 1px solid #E9E9E7 !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.wmde-markdown table th {
+  background: #F7F7F5 !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Serif typography for contract headers ─── */
+.font-serif {
+  font-family: "Georgia", "Times New Roman", "Noto Serif", serif;
+}
+
+/* ─── Selection color ─── */
+::selection {
+  background: #D9E8FC;
+  color: #37352F;
+}
