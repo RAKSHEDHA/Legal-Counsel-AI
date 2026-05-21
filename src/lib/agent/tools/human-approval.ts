@@ -17,7 +17,7 @@ import { z } from "zod";
  * is rendered as a GitHub-style redline diff in the frontend
  * `ToolCallDisplay.tsx` component.
  */
-export const humanApprovalTool = new DynamicStructuredTool({
+export const humanApprovalTool: DynamicStructuredTool = new DynamicStructuredTool({
   name: "human_approval",
   description:
     "Request explicit human authorization before finalizing a contract change, " +
