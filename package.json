@@ -1,11 +1,20 @@
 {
-  "name": "fullstack-langgraph-nextjs-agent",
-  "description": "A Next.js template for LangGraph.js AI Agents",
-  "version": "0.1.0",
+  "name": "legal-contract-negotiator",
+  "description": "An enterprise Agentic RAG platform for automated contract risk assessment and human-in-the-loop redlining built with Next.js and LangGraph.js.",
+  "version": "1.0.0",
+  "author": "Rakshedha",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RAKSHEDHA/Legal-Counsel-AI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RAKSHEDHA/Legal-Counsel-AI/issues"
+  },
+  "homepage": "https://github.com/RAKSHEDHA/Legal-Counsel-AI#readme",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
