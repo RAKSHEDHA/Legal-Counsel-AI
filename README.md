@@ -166,7 +166,3 @@ This software workspace is distributed under the conditions of the MIT License. 
 If you want to integrate this enterprise agentic system blueprint within your operations or look into specific latency enhancements, architecture parameters, or advanced RAG graphs:
 
 Connect on LinkedIn: [Rakshedha](https://www.google.com/search?q=https://www.linkedin.com/in/rakshedha)
-
-```
-
-```
